@@ -13,12 +13,24 @@ const courierPrime = Courier_Prime({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://www.hendreykendallwhite.com"),
     title: {
         default: "Hendrey Kendall White — Contemporary Painting",
-        template: "%s | Hendrey Kendall White",
+        template: "%s — Hendrey Kendall White",
     },
     description:
-        "The collaborative painting practice of Thomas Hendrey and Alex Kendall White. The Surfaces series turns transmitted data into hand-worked oil pastel paintings.",
+        "Hendrey Kendall White is a London studio founded by Tom Hendrey and Kendall White, blending digital processes and traditional painting techniques.",
+    alternates: {
+        canonical: "/",
+    },
+    openGraph: {
+        type: "website",
+        siteName: "Hendrey Kendall White",
+        title: "Hendrey Kendall White — Contemporary Painting",
+        description:
+            "London contemporary painting studio founded by Tom Hendrey and Kendall White.",
+        url: "https://www.hendreykendallwhite.com",
+    },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

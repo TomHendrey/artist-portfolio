@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         template: "%s — Hendrey Kendall White",
     },
     description:
-        "Hendrey Kendall White is a London studio founded by Tom Hendrey and Kendall White, blending digital processes and traditional painting techniques.",
+        "Hendrey Kendall White is a London studio founded by Thomas Hendrey and Kendall White, blending digital processes and traditional painting techniques.",
     alternates: {
         canonical: "/",
     },
@@ -30,6 +30,17 @@ export const metadata: Metadata = {
         description:
             "London contemporary painting studio founded by Tom Hendrey and Kendall White.",
         url: "https://www.hendreykendallwhite.com",
+        images: [
+            {
+                url: "https://res.cloudinary.com/dutoeewfl/image/upload/w_1200,q_auto,f_jpg/v1797507267/surface-1-gallery-og.jpg",
+                width: 1200,
+                height: 630,
+                alt: "Surface I installed in a gallery with a figure standing beside it, oil pastel on wood, 120 × 160 cm",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
     },
 };
 

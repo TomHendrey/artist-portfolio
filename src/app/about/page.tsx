@@ -68,11 +68,11 @@ export default function About() {
                     </p>
 
                     <p>
-                        Tom Hendrey (b. 1986) graduated from Camberwell College of Arts (BA 2012).
-                        His professional life began as an assistant and studio manager to painter
-                        Henry Hudson for seven years, where he worked on a series of high-profile
-                        painting projects before moving across into managing contemporary sculptural
-                        and multimedia work.
+                        Thomas Hendrey (b. 1986) graduated from Camberwell College of Arts (BA
+                        2012). His professional life began as an assistant and studio manager to
+                        painter Henry Hudson for seven years, where he worked on a series of
+                        high-profile painting projects before moving across into managing
+                        contemporary sculptural and multimedia work.
                     </p>
 
                     <p>

@@ -117,7 +117,10 @@ export default function HeroSection() {
                     <div className="flex items-center justify-center lg:justify-start lg:pl-10 xl:pl-10 2xl:pl-35 lg:pr-[60%] min-h-[60vh] lg:min-h-0">
                         <div className="text-left max-w-md  pl-4 sm:pl-0 -ml-8 -md:ml-16 lg:ml-0">
                             <h1 className="font-helvetica text-[28px] xs:text-3xl sm:text-4xl lg:text-3xl font-light mb-3 sm:mb-6 sm:tracking-wide drop-shadow-lg lg:drop-shadow-none lg:max-w-[260px] xl:max-w-none 2xl:max-w-none">
-                                Hendrey - Kendall White
+                                <span className="after:content-['-'] after:ml-[0.3em]">
+                                    Hendrey
+                                </span>{" "}
+                                Kendall White
                             </h1>
                             <p
                                 className="text-lg xl:text-xl  mb-6 sm:mb-8 drop-shadow-lg lg:drop-shadow-none"

@@ -35,7 +35,8 @@ export default function Navigation() {
                         className="text-sm md:text-base lg:text-base font-light text-neutral-800 "
                         style={{ fontFamily: "Courier New, monospace" }}
                     >
-                        Hendrey - Kendall White
+                        <span className="after:content-['-'] after:ml-[0.5em]">Hendrey</span>{" "}
+                        Kendall White
                     </Link>
 
                     {/* Desktop Navigation */}

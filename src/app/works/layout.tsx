@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Surfaces",
+    title: {
+        default: "Surfaces — Hendrey Kendall White",
+        template: "%s — Hendrey Kendall White",
+    },
     description:
-        "Explore the Surfaces painting series by Hendrey Kendall White — layered acrylic, oil pastel, and mixed media works on wood.",
+        "Twelve paintings in oil pastel and mixed media on wood by Hendrey Kendall White, made between 2019 and 2025, each a study from the surface of Mars.",
     alternates: { canonical: "/works" },
 };
 

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         siteName: "Hendrey Kendall White",
         title: "Hendrey Kendall White — Contemporary Painting",
         description:
-            "London contemporary painting studio founded by Tom Hendrey and Kendall White.",
+            "London contemporary painting studio founded by Thomas Hendrey and Kendall White.",
         url: "https://www.hendreykendallwhite.com",
         images: [
             {

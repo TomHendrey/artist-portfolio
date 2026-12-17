@@ -45,15 +45,15 @@ export default function Portfolio() {
     const selectedArt = selectedArtwork ? artworks.find((art) => art.id === selectedArtwork) : null;
 
     return (
-        <div className="pt-16 min-h-screen bg-white">
+        <div className="min-h-screen bg-white pt-16">
             {/* Simplified Header */}
-            <div className="py-12 px-4">
-                <div className="max-w-[1400px] mx-auto text-left">
-                    <h1 className="text-2xl md:text-3xl font-light text-neutral-800 mb-4 ml-4">
+            <div className="px-4 py-12">
+                <div className="mx-auto max-w-[1400px] text-left">
+                    <h1 className="mb-4 ml-4 text-2xl font-light text-neutral-800 md:text-3xl">
                         Surfaces
                     </h1>
                     <p
-                        className="text-sm  text-neutral-600 max-w-2xl ml-4"
+                        className="ml-4 max-w-2xl text-sm text-neutral-600"
                         style={{ fontFamily: "Courier New, monospace" }}
                     >
                         Studies from the surface of Mars
@@ -62,28 +62,28 @@ export default function Portfolio() {
             </div>
 
             {/* Gallery Grid with Increased Row Spacing */}
-            <div className="py-4 px-4 max-w-[1400px] mx-auto pb-32">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-30 md:gap-y-46">
+            <div className="mx-auto max-w-[1400px] px-4 py-4 pb-32">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-30 md:grid-cols-2 md:gap-y-46 lg:grid-cols-3">
                     {filteredArtworks.map((artwork) => (
                         <div key={artwork.id} className="group">
                             {/* Link to individual artwork page */}
                             <Link href={`/works/${artwork.slug}`} className="block">
-                                <div className="relative aspect-[4/5] mb-4 overflow-hidden bg-neutral-100">
+                                <div className="relative mb-4 aspect-[4/5] overflow-hidden bg-neutral-100">
                                     <Image
                                         src={getCloudinaryUrl(artwork.images.main, "medium")}
                                         alt={artwork.title}
                                         fill
-                                        className="object-cover group-hover:scale-[1.0] transition-transform duration-500"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.0]"
                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                         priority={artwork.id <= 3}
                                     />
-                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/3 transition-colors duration-300" />
+                                    <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/3" />
                                 </div>
                             </Link>
 
-                            <div className="space-y-1 pb-22 md:pb-0 mt-6">
+                            <div className="mt-6 space-y-1 pb-22 md:pb-0">
                                 <Link href={`/works/${artwork.slug}`}>
-                                    <h3 className="text-base pb-2 font-light text-neutral-800 hover:text-neutral-600 transition-colors">
+                                    <h3 className="pb-2 text-base font-light text-neutral-800 transition-colors hover:text-neutral-600">
                                         {artwork.title}
                                     </h3>
                                 </Link>
@@ -114,10 +114,10 @@ export default function Portfolio() {
 
             {/* Lightbox */}
             {selectedArtwork && selectedArt && (
-                <div className="fixed inset-0 z-50 bg-white flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-white p-4">
                     <button
                         onClick={closeLightbox}
-                        className="absolute top-4 right-8 text-neutral-400 hover:text-neutral-800 z-10"
+                        className="absolute top-4 right-8 z-10 text-neutral-400 hover:text-neutral-800"
                         aria-label="Close"
                     >
                         <X size={40} strokeWidth={1} />
@@ -125,7 +125,7 @@ export default function Portfolio() {
 
                     <button
                         onClick={() => navigateLightbox("prev")}
-                        className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-800 transition-colors z-10"
+                        className="absolute top-1/2 left-6 z-10 -translate-y-1/2 text-neutral-400 transition-colors hover:text-neutral-800"
                         aria-label="Previous"
                     >
                         <ChevronLeft size={40} strokeWidth={1} />
@@ -133,26 +133,26 @@ export default function Portfolio() {
 
                     <button
                         onClick={() => navigateLightbox("next")}
-                        className="absolute right-6 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-800 transition-colors z-10"
+                        className="absolute top-1/2 right-6 z-10 -translate-y-1/2 text-neutral-400 transition-colors hover:text-neutral-800"
                         aria-label="Next"
                     >
                         <ChevronRight size={40} strokeWidth={1} />
                     </button>
 
-                    <div className="max-w-7xl w-full flex flex-col lg:flex-row items-center gap-8">
+                    <div className="flex w-full max-w-7xl flex-col items-center gap-8 lg:flex-row">
                         {/* Image container */}
-                        <div className="flex-1 relative flex items-center justify-center max-h-[90vh]">
+                        <div className="relative flex max-h-[90vh] flex-1 items-center justify-center">
                             <Image
                                 src={getCloudinaryUrl(selectedArt.images.main, "large")}
                                 alt={selectedArt.title}
                                 width={1200}
                                 height={1500}
-                                className="w-auto h-auto max-w-full max-h-[90vh] object-contain"
+                                className="h-auto max-h-[90vh] w-auto max-w-full object-contain"
                             />
                         </div>
 
                         {/* Details sidebar */}
-                        <div className="lg:w-80 space-y-4">
+                        <div className="space-y-4 lg:w-80">
                             <h2
                                 className="text-2xl font-light text-neutral-800"
                                 style={{
@@ -166,16 +166,11 @@ export default function Portfolio() {
                                 <p className="text-neutral-600">{selectedArt.year}</p>
                                 <p className="text-neutral-600">{selectedArt.medium}</p>
                                 <p className="text-neutral-600">{selectedArt.dimensions}</p>
-                                {selectedArt.description && (
-                                    <p className="text-sm text-neutral-600 leading-relaxed">
-                                        {selectedArt.description}
-                                    </p>
-                                )}
                             </div>
 
                             <Link
                                 href={`/works/${selectedArt.slug}`}
-                                className="inline-block mt-4 text-sm text-neutral-800 hover:text-neutral-600 border-b border-neutral-800"
+                                className="mt-4 inline-block border-b border-neutral-800 text-sm text-neutral-800 hover:text-neutral-600"
                                 style={{ fontFamily: "Courier New, monospace" }}
                                 onClick={closeLightbox}
                             >

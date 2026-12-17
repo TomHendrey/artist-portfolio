@@ -30,8 +30,10 @@ export async function generateMetadata({
             images: artwork.images?.main
                 ? [
                       {
-                          url: `https://res.cloudinary.com/dutoeewfl/image/upload/w_1200,q_auto,f_auto/${artwork.images.main}`,
-                          alt: artwork.title,
+                          url: `https://res.cloudinary.com/dutoeewfl/image/upload/w_1200,h_630,c_pad,b_auto,q_auto,f_jpg/${artwork.images.main}`,
+                          width: 1200,
+                          height: 630,
+                          alt: artwork.alt,
                       },
                   ]
                 : undefined,

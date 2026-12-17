@@ -7,6 +7,7 @@ export interface Artwork {
     medium: string;
     dimensions: string;
     description: string;
+    alt: string;
     maxZoom?: number;
     images: {
         main: string; // Main image filename (Cloudinary path)
@@ -15,7 +16,7 @@ export interface Artwork {
         cropped?: string; // Optional cropped version
         croppedAlts?: string[]; // Optional alternative cropped versions
 
-        // Detail images (three-tier system)
+        // Detail images (three-tier system
         details?: string[]; // HD versions (2400px) - for lightbox
         detailsMedium?: string[]; // Medium versions (1600px) - for main display
         detailsThumb?: string[]; // Thumbnails (400px) - for grid
@@ -64,7 +65,9 @@ export const artworks: Artwork[] = [
         year: "2025",
         medium: "Oil pastel on wood",
         dimensions: "120 × 160 cm",
-        description: "Study of the surface of Mars.",
+        description:
+            "Dark slabs across a glowing copper ground. One of three large panels from 2025, built from Mars surface data. Oil pastel on wood, 120 × 160 cm.",
+        alt: "Painting of the Martian surface, dark slabs strewn across a glowing copper ground with cloud gathering along the top edge.",
         maxZoom: 8.0,
 
         images: {
@@ -158,7 +161,8 @@ export const artworks: Artwork[] = [
         medium: "Oil pastel on wood",
         dimensions: "120 × 160 cm",
         description:
-            "Continuation of the Mars surface study series, focusing on the interplay between scientific observation and artistic interpretation.",
+            "Raised ground catching copper light beneath a darkened haze. A large 2025 panel from the Surfaces series, built from Mars data. Oil pastel on wood.",
+        alt: "Raised Martian ground catching copper light along its ridges beneath a soft darkened haze, in purple-brown relief.",
         maxZoom: 8.0,
         images: {
             // Main composite image (4096px)
@@ -264,8 +268,11 @@ export const artworks: Artwork[] = [
         year: "2025",
         medium: "Oil pastel on wood",
         dimensions: "120 × 160 cm",
+
         description:
-            "The third piece in the Mars surface exploration, delving deeper into the abstraction of planetary data.",
+            "Ridged terrain filling the panel edge to edge. The third of three large 2025 works, built from Mars surface data. Oil pastel on wood, 120 × 160 cm.",
+        alt: "Ridged purple and maroon Mars terrain running the full height of the panel, with a pale copper clearing at the centre.",
+
         maxZoom: 8.0,
         images: {
             main: "v1768509969/surface-3-main-7.jpg",
@@ -336,7 +343,8 @@ export const artworks: Artwork[] = [
         medium: "Mixed media on wood",
         dimensions: "48 × 70 cm",
         description:
-            "Mixed media interpretation of Martian terrain, incorporating both digital and analog techniques.",
+            "The earliest work in the Surfaces series and the smallest, made in 2019. Dark ridges drifting across warm orange Mars terrain. Mixed media on wood.",
+        alt: "Dark blue-black ridges scattered in dense drifts across a warm orange ground, thinning to a solid dark band at the foot.",
         maxZoom: 4.0,
         images: {
             main: "v1762205836/surface-4-main-7.jpg",
@@ -382,7 +390,8 @@ export const artworks: Artwork[] = [
         medium: "Mixed media on wood",
         dimensions: "65 × 70 cm",
         description:
-            "Advanced exploration of surface textures using contemporary mixed media approaches.",
+            "Pale blue and cream, the lightest work in the series. An early panel from 2020, one of only two to step outside the copper palette. Mixed media on wood.",
+        alt: "Pale blue broken by drifts of cream white beneath a soft white upper field, with a faint diagonal crossing the lower left.",
         maxZoom: 4.0,
         images: {
             main: "v1761587672/surface-5-main-7.jpg",
@@ -426,7 +435,8 @@ export const artworks: Artwork[] = [
         medium: "Mixed media on wood",
         dimensions: "70 × 95 cm",
         description:
-            "Final piece in the current Mars surface series, synthesizing all previous explorations.",
+            "A gradient from pale copper into black over fine ruling. One of two reductive panels made in 2022. Mixed media on wood, 70 × 95 cm.",
+        alt: "A smooth gradient from pale copper into black over fine horizontal ruling, the lower half dense black flecked with copper.",
         maxZoom: 4.0,
         images: {
             main: "v1761608329/surface-6-main-7.jpg",
@@ -476,7 +486,8 @@ export const artworks: Artwork[] = [
         medium: "Mixed media on wood",
         dimensions: "70 × 95 cm",
         description:
-            "Marks the beginning of a new series focused on Venusian landscapes, reinterpreting dense atmospheric data into vibrant surface expressions.",
+            "A black mass spreading across a ruled copper field. Made alongside Surface VI in 2022 and the same size. Mixed media on wood, 70 × 95 cm.",
+        alt: "A black mass spreading across a ruled copper field, with a thick band of unbroken black along the lower edge.",
         maxZoom: 4.0,
         images: {
             main: "v1761674559/surface-7-main-7.jpg",
@@ -517,7 +528,8 @@ export const artworks: Artwork[] = [
         medium: "Acrylic & oil pastel on wood",
         dimensions: "85 × 95 cm",
         description:
-            "Captures the intense heat and pressure of Venus through layered textures and fiery hues, continuing the series' planetary theme.",
+            "Pink and cream over cool grey. The only work in the series to use acrylic, made in 2024. Acrylic and oil pastel on wood, 85 × 95 cm.",
+        alt: "Pale pink and cream over a cool grey ground, the grey breaking through in drifts across the lower half.",
         maxZoom: 4.0,
         images: {
             main: "v1761660151/surface-8-main-7.jpg",
@@ -566,7 +578,8 @@ export const artworks: Artwork[] = [
         medium: "Oil pastel on wood",
         dimensions: "65 × 85 cm",
         description:
-            "An abstract response to Venusian topography, referencing radar mapping data to shape the composition's forms.",
+            "A column of light rising through a black ruled field. One of four panels from 2023, Mars reduced almost to signal. Oil pastel on wood, 65 × 85 cm.",
+        alt: "A pale column of copper rising through a black field, the whole panel ruled with fine horizontal lines.",
         maxZoom: 4.0,
         images: {
             main: "v1761674545/surface-9-main-7.jpg",
@@ -610,7 +623,8 @@ export const artworks: Artwork[] = [
         medium: "Oil pastel on wood",
         dimensions: "65 × 85 cm",
         description:
-            "Concludes the twelve-part surface series with a return to Mars, revisiting earlier themes with evolved techniques and a layered visual language.",
+            "A dark void hangs in a copper sky above a low ridge, the ground worn back beneath it. One of four panels made in 2023. Oil pastel on wood, 65 × 85 cm.",
+        alt: "A dark oval void in a copper sky above a low ridge of heavy dark relief, the surface flecked and worn back.",
         maxZoom: 4.0,
         images: {
             main: "v1761587833/surface-12-main-9.jpg",
@@ -650,9 +664,10 @@ export const artworks: Artwork[] = [
         title: "Surface XI",
         year: "2023",
         medium: "Oil pastel on wood",
-        dimensions: "65 × 85cm",
+        dimensions: "65 × 85 cm",
         description:
-            "Combines analog texture with digital prints of planetary data to create a hybrid surface aesthetic.",
+            "Copper worked almost to a haze, the horizon nearly dissolved. The quietest of the four 2023 panels. Oil pastel on wood, 65 × 85 cm.",
+        alt: "A copper field worked all over to a soft haze, dark relief gathering only across the lower corners.",
         maxZoom: 4.0,
         images: {
             main: "v1761587814/surface-11-main-8.jpg",
@@ -693,7 +708,8 @@ export const artworks: Artwork[] = [
         medium: "Oil pastel on wood",
         dimensions: "65 × 85 cm",
         description:
-            "Bridges Martian and Venusian studies, contrasting the arid and volcanic energies of the two planetary bodies.",
+            "A single ridge crests through copper haze, the Martian landscape revealed by what has been removed. From the 2023 group. Oil pastel on wood, 65 × 85 cm.",
+        alt: "A dark Martian ridge cresting across a copper ground, its slopes deeply grooved, the field above pale and hazy.",
         maxZoom: 4.0,
         images: {
             main: "v1761587791/surface-10-main-8.jpg",

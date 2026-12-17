@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: {
-        default: "Surfaces — Hendrey Kendall White",
+        default: "Surfaces",
         template: "%s — Hendrey Kendall White",
     },
     description:

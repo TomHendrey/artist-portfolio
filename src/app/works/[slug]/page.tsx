@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getArtworkBySlug } from "@/data/artworks";
 import ArtworkClient from "@/components/ArtworkClient";
 import type { Metadata } from "next";
+import { artworkJsonLd } from "@/lib/structuredData";
 
 export async function generateMetadata({
     params,
@@ -49,5 +50,13 @@ export default async function ArtworkDetail({ params }: { params: Promise<{ slug
         notFound();
     }
 
-    return <ArtworkClient artwork={artwork} />;
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(artworkJsonLd(artwork)) }}
+            />
+            <ArtworkClient artwork={artwork} />
+        </>
+    );
 }

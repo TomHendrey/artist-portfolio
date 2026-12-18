@@ -3,12 +3,38 @@ import type { Artwork } from "@/data/artworks";
 const BASE_URL = "https://www.hendreykendallwhite.com";
 const CLOUDINARY_BASE = "https://res.cloudinary.com/dutoeewfl/image/upload";
 
+const STUDIO_ID = `${BASE_URL}/#organization`;
+
 const STUDIO = {
     "@type": "Organization",
+    "@id": STUDIO_ID,
     name: "Hendrey Kendall White",
     alternateName: "HKW",
     url: BASE_URL,
 };
+
+export function organizationJsonLd() {
+    return {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": STUDIO_ID,
+        name: "Hendrey Kendall White",
+        alternateName: "HKW",
+        url: BASE_URL,
+        description:
+            "Hendrey Kendall White is a London studio founded by Thomas Hendrey and Kendall White, blending digital processes and traditional painting techniques.",
+        address: {
+            "@type": "PostalAddress",
+            addressLocality: "London",
+            addressCountry: "GB",
+        },
+        member: [
+            { "@type": "Person", name: "Thomas Hendrey" },
+            { "@type": "Person", name: "Kendall White" },
+        ],
+        sameAs: ["https://www.instagram.com/hendreykendallwhite/"],
+    };
+}
 
 // "120 × 160 cm" -> { width: 120, height: 160 }
 // Tolerates a missing space before the unit, and the × is U+00D7, not a letter x.

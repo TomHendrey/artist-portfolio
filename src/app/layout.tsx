@@ -36,7 +36,7 @@ export const metadata: Metadata = {
                 url: "https://res.cloudinary.com/dutoeewfl/image/upload/w_1200,q_auto,f_jpg/v1797507267/surface-1-gallery-og.jpg",
                 width: 1200,
                 height: 630,
-                alt: "Surface I installed in a gallery with a figure standing beside it, oil pastel on wood, 120 × 160 cm",
+                alt: "Surface I installed in a gallery with a figure standing beside it, oil pastel on wood, 120 × 156 cm",
             },
         ],
     },

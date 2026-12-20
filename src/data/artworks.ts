@@ -64,9 +64,9 @@ export const artworks: Artwork[] = [
         title: "Surface I",
         year: "2025",
         medium: "Oil pastel on wood",
-        dimensions: "120 × 160 cm",
+        dimensions: "120 × 156 cm",
         description:
-            "Dark slabs across a glowing copper ground. One of three large panels from 2025, built from Mars surface data. Oil pastel on wood, 120 × 160 cm.",
+            "Dark slabs across a glowing copper ground. One of three large panels from 2025, built from Mars surface data. Oil pastel on wood, 120 × 156 cm.",
         alt: "Painting of the Martian surface, dark slabs strewn across a glowing copper ground with cloud gathering along the top edge.",
         maxZoom: 8.0,
 
@@ -159,7 +159,7 @@ export const artworks: Artwork[] = [
         title: "Surface II",
         year: "2025",
         medium: "Oil pastel on wood",
-        dimensions: "120 × 160 cm",
+        dimensions: "120 × 156 cm",
         description:
             "Raised ground catching copper light beneath a darkened haze. A large 2025 panel from the Surfaces series, built from Mars data. Oil pastel on wood.",
         alt: "Raised Martian ground catching copper light along its ridges beneath a soft darkened haze, in purple-brown relief.",
@@ -267,10 +267,10 @@ export const artworks: Artwork[] = [
         title: "Surface III",
         year: "2025",
         medium: "Oil pastel on wood",
-        dimensions: "120 × 160 cm",
+        dimensions: "120 × 156 cm",
 
         description:
-            "Ridged terrain filling the panel edge to edge. The third of three large 2025 works, built from Mars surface data. Oil pastel on wood, 120 × 160 cm.",
+            "Ridged terrain filling the panel edge to edge. The third of three large 2025 works, built from Mars surface data. Oil pastel on wood, 120 × 156 cm.",
         alt: "Ridged purple and maroon Mars terrain running the full height of the panel, with a pale copper clearing at the centre.",
 
         maxZoom: 8.0,

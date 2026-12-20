@@ -21,6 +21,7 @@ export function organizationJsonLd() {
         name: "Hendrey Kendall White",
         alternateName: "HKW",
         url: BASE_URL,
+        foundingDate: "2019",
         description:
             "Hendrey Kendall White is a London studio founded by Thomas Hendrey and Kendall White, blending digital processes and traditional painting techniques.",
         address: {

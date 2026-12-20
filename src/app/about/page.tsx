@@ -21,8 +21,8 @@ import StudioClip from "@/components/StudioClip";
 
 export default function About() {
     return (
-        <div className="pt-10 md:pt-16 min-h-screen bg-white">
-            <div className="px-6 max-w-4xl mx-auto pt-24 pb-20">
+        <div className="min-h-screen bg-white pt-10 md:pt-16">
+            <div className="mx-auto max-w-4xl px-6 pt-24 pb-20">
                 {/* Studio portrait - hand-sized exports served straight from Cloudinary */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -34,29 +34,29 @@ export default function About() {
                     sizes="(max-width: 944px) calc(100vw - 48px), 896px"
                     width={1792}
                     height={1152}
-                    alt="Kendall White and Tom Hendrey seated in the studio in front of two Surfaces paintings"
-                    className="w-full h-auto"
+                    alt="Kendall White and Thomas Hendrey seated in the studio in front of two Surfaces paintings"
+                    className="h-auto w-full"
                 />
                 <p
-                    className="text-xs text-neutral-400 mt-4"
+                    className="mt-4 text-xs text-neutral-400"
                     style={{ fontFamily: "Courier New, monospace" }}
                 >
-                    Kendall White and Tom Hendrey
+                    Kendall White and Thomas Hendrey
                 </p>
 
                 {/* ===================== STUDIO ===================== */}
                 <div
-                    className="space-y-8 text-neutral-700 md:text-neutral-600 leading-loose text-[16px] md:text-[15px] tracking-tighter md:tracking-tight"
+                    className="space-y-8 text-[16px] leading-loose tracking-tighter text-neutral-700 md:text-[15px] md:tracking-tight md:text-neutral-600"
                     style={{ fontFamily: "Courier New, monospace" }}
                 >
                     <h2
-                        className="text-3xl font-light mt-24 mb-8 text-neutral-800 tracking-tight"
+                        className="mt-24 mb-8 text-3xl font-light tracking-tight text-neutral-800"
                         style={{ fontFamily: "Inter, sans-serif" }}
                     >
                         Studio
                     </h2>
 
-                    <p>Hendrey Kendall White is a collaborative studio project begun in 2020.</p>
+                    <p>Hendrey Kendall White is a collaborative studio project begun in 2019.</p>
 
                     <p>
                         Kendall White (b. 1990) is a graduate of the Bartlett School of
@@ -64,7 +64,7 @@ export default function About() {
                         Studios, then MDM Props, before becoming fully engaged as an artist,
                         designer and fabricator specialising in new media sculptural work, making
                         digitally enabled objects and performative environments. It was during this
-                        period that Kendall White met Tom Hendrey.
+                        period that Kendall White met Thomas Hendrey.
                     </p>
 
                     <p>
@@ -76,8 +76,8 @@ export default function About() {
                     </p>
 
                     <p>
-                        The collaboration between Tom Hendrey and Kendall White grew from a series
-                        of conversations between 2018 and 2019 about the role, presence and
+                        The collaboration between Thomas Hendrey and Kendall White grew from a
+                        series of conversations between 2018 and 2019 about the role, presence and
                         implications of data culture and digital tools on the contemporary
                         conception of art.
                     </p>
@@ -86,9 +86,9 @@ export default function About() {
                         Questioning the relevance and capability of traditional modes of expression,
                         the perception of digitally and manually realised results, and the
                         legitimacy of these values as our individual and collective consciousness
-                        becomes increasingly technologically integrated, defined the territory of
-                        interest that their respective backgrounds in traditional and digital
-                        practice made them uniquely equipped to explore.
+                        becomes increasingly technologically integrated: this defined the territory
+                        of interest. It was a territory their respective backgrounds in traditional
+                        and digital practice made them uniquely equipped to explore.
                     </p>
                 </div>
 
@@ -141,22 +141,22 @@ export default function About() {
                                 width={1800}
                                 height={1200}
                                 alt="Close-up detail of Surface IV, thick black pigment built up over a warm copper ground with the wood grain visible beneath"
-                                className="w-full h-auto"
+                                className="h-auto w-full"
                             />
                         </picture>
                         <p
-                            className="text-xs text-neutral-400 mt-4"
+                            className="mt-4 text-xs text-neutral-400"
                             style={{ fontFamily: "Courier New, monospace" }}
                         >
                             Surface IV, detail
                         </p>
                     </div>
                     <div
-                        className="space-y-8 text-neutral-700 md:text-neutral-600 leading-loose text-[16px] md:text-[15px] tracking-tighter md:tracking-tight"
+                        className="space-y-8 text-[16px] leading-loose tracking-tighter text-neutral-700 md:text-[15px] md:tracking-tight md:text-neutral-600"
                         style={{ fontFamily: "Courier New, monospace" }}
                     >
                         <h2
-                            className="text-3xl font-light mt-24 mb-8 text-neutral-800 tracking-tight"
+                            className="mt-24 mb-8 text-3xl font-light tracking-tight text-neutral-800"
                             style={{ fontFamily: "Inter, sans-serif" }}
                         >
                             Surfaces
@@ -177,15 +177,15 @@ export default function About() {
 
                         {/* Mariner image opens the historical section: more room above than below,
         using padding because space-y-8 overrides margin-top on children. */}
-                        <div className="pt-16 max-w-[340px] sm:max-w-[320px] mx-0">
+                        <div className="mx-0 max-w-[340px] pt-16 sm:max-w-[320px]">
                             <Image
                                 src="https://res.cloudinary.com/dutoeewfl/image/upload/v1770213259/nasa-mars-7.jpg"
                                 alt="Engineers at JPL hand-colouring the first Mariner 4 image of Mars, 1965"
                                 width={1600}
                                 height={1200}
-                                className="w-full h-auto"
+                                className="h-auto w-full"
                             />
-                            <p className="text-xs text-neutral-400 mt-4">
+                            <p className="mt-4 text-xs text-neutral-400">
                                 Engineers at JPL hand-colouring the first Mariner 4 image of Mars,
                                 1965
                             </p>
@@ -210,15 +210,15 @@ export default function About() {
                             visualisation of a phenomenon that had never been directly observed.
                         </p>
 
-                        <div className="pt-16 pb-8 max-w-2xl">
+                        <div className="max-w-2xl pt-16 pb-8">
                             <p
-                                className="text-xl md:text-2xl leading-relaxed text-neutral-700"
+                                className="text-xl leading-relaxed text-neutral-700 md:text-2xl"
                                 style={{ textIndent: "-0.55em" }}
                             >
                                 &ldquo;I had to produce the final image by hand from numerical
                                 data.&rdquo;
                             </p>
-                            <p className="text-xs text-neutral-400 mt-6">Jean-Pierre Luminet</p>
+                            <p className="mt-6 text-xs text-neutral-400">Jean-Pierre Luminet</p>
                         </div>
 
                         <p className="pt-4">
@@ -232,15 +232,15 @@ export default function About() {
 
                         {/* Luminet black hole image, left aligned. Sits inside the flow rather
         than opening a section, so the space around it is even. */}
-                        <div className="pt-8 pb-4 max-w-3xl">
+                        <div className="max-w-3xl pt-8 pb-4">
                             <Image
                                 src="https://res.cloudinary.com/dutoeewfl/image/upload/v1770074251/blackhole-12.jpg"
                                 alt="Jean-Pierre Luminet's hand-plotted black hole simulation, 1978"
                                 width={1600}
                                 height={1200}
-                                className="w-full h-auto"
+                                className="h-auto w-full"
                             />
-                            <p className="text-xs text-neutral-400 mt-4">
+                            <p className="mt-4 text-xs text-neutral-400">
                                 Jean-Pierre Luminet&apos;s hand-plotted black hole simulation, 1978
                             </p>
                         </div>
@@ -288,7 +288,7 @@ export default function About() {
                         <div className="pt-32 pb-24">
                             <Link
                                 href="/works"
-                                className="inline-flex items-center gap-2 border border-neutral-800 text-neutral-800 px-8 py-3 hover:bg-neutral-800 hover:text-white transition-colors duration-300"
+                                className="inline-flex items-center gap-2 border border-neutral-800 px-8 py-3 text-neutral-800 transition-colors duration-300 hover:bg-neutral-800 hover:text-white"
                                 style={{ fontFamily: "Courier New, monospace" }}
                             >
                                 View Surfaces

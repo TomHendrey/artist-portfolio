@@ -90,7 +90,7 @@ export const artworks: Artwork[] = [
             // Detail images - HD versions (2400px) - NOW INCLUDING GALLERY
             details: [
                 // Gallery views first
-                "v1764979198/surface-1-g-front-24.jpg",
+                "v1797787396/surface-1-scale.jpg",
                 "v1764979405/surface-1-g-left-2-24.jpg",
                 // Close-up details
                 "v1765331078/surface-1-closeup-2-24.jpg",
@@ -111,7 +111,7 @@ export const artworks: Artwork[] = [
             // Detail images - Medium versions (1600px) - NOW INCLUDING GALLERY
             detailsMedium: [
                 // Gallery views first
-                "v1764979183/surface-1-g-front-16.jpg",
+                "v1797787396/surface-1-scale.jpg",
                 "v1764979393/surface-1-g-left-2-16.jpg",
                 // Close-up details
                 "v1765331050/surface-1-closeup-2-16.jpg",
@@ -132,7 +132,7 @@ export const artworks: Artwork[] = [
             // Detail images - Thumbnails (400px) - NOW INCLUDING GALLERY
             detailsThumb: [
                 // Gallery views first
-                "v1764978504/surface-1-g-front-thumb.jpg",
+                "v1764979183/surface-1-g-front-16.jpg",
                 "v1764978483/surface-1-g-left-2-thumb.jpg",
                 // Close-up details
                 "v1765330904/surface-1-closeup-2-thumb-b.jpg",

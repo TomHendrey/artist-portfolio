@@ -8,12 +8,15 @@ export interface Artwork {
     dimensions: string;
     description: string;
     alt: string;
+    scaleAlt?: string;
     maxZoom?: number;
     images: {
         main: string; // Main image filename (Cloudinary path)
         featured?: string; // Optional featured image
         featuredMobile?: string; // Optional featured mobile image
         cropped?: string; // Optional cropped version
+        scaleWide?: string;
+
         croppedAlts?: string[]; // Optional alternative cropped versions
 
         // Detail images (three-tier system
@@ -80,6 +83,9 @@ export const artworks: Artwork[] = [
             // Cropped version
             cropped: "v1769009834/surface-1-cropped-9.jpg",
 
+            // Wide scale version
+            scaleWide: "v1797787396/surface-1-scale.jpg",
+
             // High-res progressive loading (Vercel blob storage)
             highRes: {
                 base: "v1769009834/surface-1-cropped-9.jpg",
@@ -90,7 +96,7 @@ export const artworks: Artwork[] = [
             // Detail images - HD versions (2400px) - NOW INCLUDING GALLERY
             details: [
                 // Gallery views first
-                "v1797787396/surface-1-scale.jpg",
+                "v1797788433/surface-1-scale-portrait.jpg",
                 "v1764979405/surface-1-g-left-2-24.jpg",
                 // Close-up details
                 "v1765331078/surface-1-closeup-2-24.jpg",
@@ -111,7 +117,7 @@ export const artworks: Artwork[] = [
             // Detail images - Medium versions (1600px) - NOW INCLUDING GALLERY
             detailsMedium: [
                 // Gallery views first
-                "v1797787396/surface-1-scale.jpg",
+                "v1797788433/surface-1-scale-portrait.jpg",
                 "v1764979393/surface-1-g-left-2-16.jpg",
                 // Close-up details
                 "v1765331050/surface-1-closeup-2-16.jpg",
@@ -132,7 +138,7 @@ export const artworks: Artwork[] = [
             // Detail images - Thumbnails (400px) - NOW INCLUDING GALLERY
             detailsThumb: [
                 // Gallery views first
-                "v1764979183/surface-1-g-front-16.jpg",
+                "v1797788433/surface-1-scale-portrait.jpg",
                 "v1764978483/surface-1-g-left-2-thumb.jpg",
                 // Close-up details
                 "v1765330904/surface-1-closeup-2-thumb-b.jpg",

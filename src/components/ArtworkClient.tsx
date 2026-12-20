@@ -668,7 +668,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
             {/* Artwork Navigation Arrows - Fixed Position */}
             <button
                 onClick={() => navigateToArtwork(prevArtwork.slug)}
-                className="hidden lg:block fixed left-6 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-800 transition-colors z-40"
+                className="fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 text-neutral-400 transition-colors hover:text-neutral-800 lg:block"
                 aria-label="Previous artwork"
             >
                 <ChevronLeft size={40} strokeWidth={1} />
@@ -676,21 +676,21 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
 
             <button
                 onClick={() => navigateToArtwork(nextArtwork.slug)}
-                className="hidden lg:block fixed right-6 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-800 transition-colors z-40"
+                className="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 text-neutral-400 transition-colors hover:text-neutral-800 lg:block"
                 aria-label="Next artwork"
             >
                 <ChevronRight size={40} strokeWidth={1} />
             </button>
 
             {/* Main Layout */}
-            <div className="flex flex-col md:flex-row transition-all duration-300 ease-in-out">
+            <div className="flex flex-col transition-all duration-300 ease-in-out md:flex-row">
                 {/* IMAGE SECTION */}
-                <div className="w-full md:flex-[2] lg:min-w-[400px] order-1 md:order-2 transition-all duration-300 ease-in-out">
+                <div className="order-1 w-full transition-all duration-300 ease-in-out md:order-2 md:flex-[2] lg:min-w-[400px]">
                     {/* Mobile + Tablet Header */}
-                    <div className="md:hidden bg-white px-6 py-6 flex items-center justify-between">
+                    <div className="flex items-center justify-between bg-white px-6 py-6 md:hidden">
                         <Link
                             href="/works"
-                            className="flex items-center gap-2 text-neutral-600 hover:text-neutral-800 transition-colors text-sm"
+                            className="flex items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-800"
                             style={{ fontFamily: "Courier New, monospace" }}
                         >
                             <ArrowLeft size={16} strokeWidth={1} />
@@ -703,20 +703,20 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 const rawUrl = `https://res.cloudinary.com/${cloudName}/image/upload/${cleanPath}`;
                                 window.open(rawUrl, "_blank");
                             }}
-                            className="border border-neutral-300 rounded-sm text-neutral-800 px-3 py-2 hover:bg-neutral-800 hover:text-white transition-colors duration-300 text-xs font-light"
+                            className="rounded-sm border border-neutral-300 px-3 py-2 text-xs font-light text-neutral-800 transition-colors duration-300 hover:bg-neutral-800 hover:text-white"
                         >
                             View HD
                         </button>
                     </div>
 
                     {/* Image Container */}
-                    <div className="w-full h-auto md:h-[80vh] lg:h-screen bg-white flex items-center justify-center md:py-8 md:px-4 lg:py-6 lg:px-2">
+                    <div className="flex h-auto w-full items-center justify-center bg-white md:h-[80vh] md:px-4 md:py-8 lg:h-screen lg:px-2 lg:py-6">
                         <Image
                             src={getCloudinaryUrl(allImages[selectedImageIndex], "large")}
                             alt={`${artwork.title} - Featured View`}
                             width={1200}
                             height={1500}
-                            className={`w-full h-auto md:w-auto md:h-auto md:max-w-full md:max-h-full object-contain cursor-zoom-in transition-opacity duration-500 ${isImageTransitioning ? "opacity-0" : "opacity-100"}`}
+                            className={`h-auto w-full cursor-zoom-in object-contain transition-opacity duration-500 md:h-auto md:max-h-full md:w-auto md:max-w-full ${isImageTransitioning ? "opacity-0" : "opacity-100"}`}
                             onClick={() => {
                                 if (typeof window !== "undefined" && window.innerWidth < 1024) {
                                     const cloudName = "dutoeewfl";
@@ -736,13 +736,13 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                 </div>
 
                 {/* DETAILS SIDEBAR */}
-                <div className="w-full md:flex-[0.8] lg:min-w-[260px] p-4 lg:p-12 bg-white order-2 md:order-1 transition-all duration-300 ease-in-out flex justify-center lg:justify-end">
-                    <div className="w-full pb-40 max-w-[85%] transform">
+                <div className="order-2 flex w-full justify-center bg-white p-4 transition-all duration-300 ease-in-out md:order-1 md:flex-[0.8] lg:min-w-[260px] lg:justify-end lg:p-12">
+                    <div className="w-full max-w-[85%] transform pb-40">
                         {/* Back Navigation - Desktop only */}
-                        <div className="hidden md:block mb-8 lg:mb-16">
+                        <div className="mb-8 hidden md:block lg:mb-16">
                             <Link
                                 href="/works"
-                                className="flex items-center gap-2 text-neutral-600 hover:text-neutral-800 transition-colors text-sm"
+                                className="flex items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-800"
                                 style={{ fontFamily: "Courier New, monospace" }}
                             >
                                 <ArrowLeft size={16} strokeWidth={1} />
@@ -751,13 +751,13 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                         </div>
 
                         {/* Details Section */}
-                        <div className="pt-10 space-y-8 lg:space-y-10 md:mt-52 lg:mt-38">
+                        <div className="space-y-8 pt-10 md:mt-52 lg:mt-38 lg:space-y-10">
                             <div>
-                                <h1 className="text-2xl md:text-3xl font-light text-neutral-800 mb-8 leading-tight">
+                                <h1 className="mb-8 text-2xl leading-tight font-light text-neutral-800 md:text-3xl">
                                     {artwork.title}
                                 </h1>
                                 <div
-                                    className="space-y-2 text-neutral-600 mb-8"
+                                    className="mb-8 space-y-2 text-neutral-600"
                                     style={{ fontFamily: "Courier New, monospace" }}
                                 >
                                     <p className="text-xs lg:text-sm">{artwork.medium}</p>
@@ -769,24 +769,24 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                             <div className="flex gap-3 pt-10">
                                 <Link
                                     href={`/contact?artwork=${encodeURIComponent(artwork.title)}`}
-                                    className="inline-flex items-center justify-center bg-neutral-800 text-white w-24 py-2 hover:bg-neutral-700 transition-colors duration-300 text-xs lg:text-sm font-light"
+                                    className="inline-flex w-24 items-center justify-center bg-neutral-800 py-2 text-xs font-light text-white transition-colors duration-300 hover:bg-neutral-700 lg:text-sm"
                                 >
                                     Enquire
                                 </Link>
 
                                 <button
                                     onClick={() => openLightbox(selectedImageIndex)}
-                                    className="hidden md:inline-flex items-center justify-center border border-neutral-300 text-neutral-600 px-4 py-2 hover:border-neutral-800 hover:text-neutral-800 transition-colors duration-300 text-xs lg:text-sm font-light"
+                                    className="hidden items-center justify-center border border-neutral-300 px-4 py-2 text-xs font-light text-neutral-600 transition-colors duration-300 hover:border-neutral-800 hover:text-neutral-800 md:inline-flex lg:text-sm"
                                 >
                                     View HD
                                 </button>
                             </div>
 
                             {/* Previous/Next Navigation - Mobile Only */}
-                            <div className="md:hidden flex justify-between items-center pt-4">
+                            <div className="flex items-center justify-between pt-4 md:hidden">
                                 <button
                                     onClick={() => navigateToArtwork(prevArtwork.slug)}
-                                    className="flex items-center gap-2 text-neutral-600 hover:text-neutral-800 transition-colors text-xs"
+                                    className="flex items-center gap-2 text-xs text-neutral-600 transition-colors hover:text-neutral-800"
                                     style={{ fontFamily: "Courier New, monospace" }}
                                 >
                                     <ChevronLeft size={16} strokeWidth={1} />
@@ -794,7 +794,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 </button>
                                 <button
                                     onClick={() => navigateToArtwork(nextArtwork.slug)}
-                                    className="flex items-center gap-2 text-neutral-600 hover:text-neutral-800 transition-colors text-xs"
+                                    className="flex items-center gap-2 text-xs text-neutral-600 transition-colors hover:text-neutral-800"
                                     style={{ fontFamily: "Courier New, monospace" }}
                                 >
                                     Next
@@ -804,30 +804,30 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
 
                             {/* Gallery - Mobile + Desktop */}
                             {artwork.images.details && artwork.images.details.length > 0 && (
-                                <div className="block md:hidden lg:block mt-20 lg:mt-20">
+                                <div className="mt-20 block md:hidden lg:mt-20 lg:block">
                                     {/* Rest of gallery code stays the same */}
                                     {/* Mobile: full-width stacked */}
-                                    <div className="md:hidden space-y-34">
+                                    <div className="space-y-34 md:hidden">
                                         {artwork.images.details.map((detail, index) => (
                                             <div
                                                 key={detail}
-                                                className="relative w-screen left-1/2 -translate-x-1/2 px-4"
+                                                className="relative left-1/2 w-screen -translate-x-1/2 px-4"
                                             >
                                                 <Image
                                                     src={getCloudinaryUrl(detail, "large")}
                                                     alt={`${artwork.title} - Detail ${index + 1}`}
                                                     width={1200}
                                                     height={1500}
-                                                    className="w-full h-auto"
+                                                    className="h-auto w-full"
                                                 />
                                             </div>
                                         ))}
                                     </div>
 
                                     {/* Desktop: thumbnail grid */}
-                                    <div className="hidden lg:grid lg:grid-cols-5 gap-3">
+                                    <div className="hidden gap-3 lg:grid lg:grid-cols-5">
                                         <div
-                                            className="relative aspect-[4/5] bg-neutral-100 overflow-hidden cursor-pointer hover:opacity-80 transition-opacity"
+                                            className="relative aspect-[4/5] cursor-pointer overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                                             onClick={() => handleThumbnailClick(0)}
                                         >
                                             <Image
@@ -849,7 +849,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                             return (
                                                 <div
                                                     key={thumb}
-                                                    className="relative aspect-[4/5] bg-neutral-100 overflow-hidden cursor-pointer hover:opacity-80 transition-opacity"
+                                                    className="relative aspect-[4/5] cursor-pointer overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                                                     onClick={() => handleThumbnailClick(imageIndex)}
                                                 >
                                                     <Image
@@ -869,13 +869,29 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                 </div>
             </div>
 
+            {/* Scale shot, full width */}
+            {artwork.images.scaleWide && (
+                <div className="w-full bg-white pt-32 pb-0 md:pt-48">
+                    <Image
+                        src={getCloudinaryUrl(artwork.images.scaleWide, "large")}
+                        alt={
+                            artwork.scaleAlt ??
+                            `${artwork.title} installed, with a figure for scale`
+                        }
+                        width={3840}
+                        height={2417}
+                        sizes="100vw"
+                        className="h-auto w-full"
+                    />
+                </div>
+            )}
             {/* Tablet Gallery */}
             {artwork.images.details && artwork.images.details.length > 0 && (
-                <div className="hidden md:block lg:hidden bg-white px-4 py-8">
-                    <div className="grid grid-cols-10 gap-3 max-w-4xl mx-auto">
+                <div className="hidden bg-white px-4 py-8 md:block lg:hidden">
+                    <div className="mx-auto grid max-w-4xl grid-cols-10 gap-3">
                         <button
                             onClick={() => handleThumbnailClick(0)}
-                            className="relative aspect-[4/5] bg-neutral-100 overflow-hidden hover:opacity-80 transition-opacity"
+                            className="relative aspect-[4/5] overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                         >
                             <Image
                                 src={getCloudinaryUrl(artwork.images.main, "medium")}
@@ -892,7 +908,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 <button
                                     key={thumb}
                                     onClick={() => handleThumbnailClick(imageIndex)}
-                                    className="relative aspect-[4/5] bg-neutral-100 overflow-hidden hover:opacity-80 transition-opacity"
+                                    className="relative aspect-[4/5] overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                                 >
                                     <Image
                                         src={getCloudinaryUrl(thumb, "medium")}
@@ -923,7 +939,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                             {zoomLevel < 2.0 && (
                                 <button
                                     onClick={closeLightbox}
-                                    className="fixed top-4 right-8 text-neutral-800 hover:text-neutral-600 z-20"
+                                    className="fixed top-4 right-8 z-20 text-neutral-800 hover:text-neutral-600"
                                 >
                                     <X size={40} strokeWidth={1} />
                                 </button>
@@ -934,7 +950,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 <>
                                     <button
                                         onClick={() => navigateLightboxImage("prev")}
-                                        className="fixed left-6 top-1/2 -translate-y-1/2 text-neutral-800 hover:text-neutral-600 transition-colors z-20"
+                                        className="fixed top-1/2 left-6 z-20 -translate-y-1/2 text-neutral-800 transition-colors hover:text-neutral-600"
                                         aria-label="Previous image"
                                     >
                                         <ChevronLeft size={40} strokeWidth={1} />
@@ -942,7 +958,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
 
                                     <button
                                         onClick={() => navigateLightboxImage("next")}
-                                        className="fixed right-6 top-1/2 -translate-y-1/2 text-neutral-800 hover:text-neutral-600 transition-colors z-20"
+                                        className="fixed top-1/2 right-6 z-20 -translate-y-1/2 text-neutral-800 transition-colors hover:text-neutral-600"
                                         aria-label="Next image"
                                     >
                                         <ChevronRight size={40} strokeWidth={1} />
@@ -960,10 +976,10 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 if (isDetailImage) {
                                     // Detail image controls - minimal
                                     return (
-                                        <div className="hidden lg:flex fixed top-4 left-4 flex-col gap-2 z-20">
+                                        <div className="fixed top-4 left-4 z-20 hidden flex-col gap-2 lg:flex">
                                             <button
                                                 onClick={isAtFit ? zoomIn : zoomOut}
-                                                className="text-neutral-800 hover:text-neutral-600 transition-colors flex items-center justify-center"
+                                                className="flex items-center justify-center text-neutral-800 transition-colors hover:text-neutral-600"
                                             >
                                                 <span
                                                     className="text-5xl leading-none"
@@ -975,7 +991,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
 
                                             <button
                                                 onClick={toggleFullscreen}
-                                                className="text-neutral-800 hover:text-neutral-600 transition-colors flex items-center justify-center relative"
+                                                className="relative flex items-center justify-center text-neutral-800 transition-colors hover:text-neutral-600"
                                                 style={{ width: "40px", height: "40px" }}
                                                 title={
                                                     isFullscreen
@@ -1041,15 +1057,15 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
 
                                     return (
                                         <div
-                                            className="hidden lg:flex fixed top-4 left-4 flex-col gap-2 z-20"
+                                            className="fixed top-4 left-4 z-20 hidden flex-col gap-2 lg:flex"
                                             style={{ width: "110px" }}
                                         >
                                             <button
                                                 onClick={zoomIn}
                                                 disabled={isAtMaxZoom}
-                                                className={`bg-neutral-800/70 text-white px-3 py-2 rounded text-xs ${
+                                                className={`rounded bg-neutral-800/70 px-3 py-2 text-xs text-white ${
                                                     isAtMaxZoom
-                                                        ? "opacity-40 cursor-not-allowed"
+                                                        ? "cursor-not-allowed opacity-40"
                                                         : "hover:bg-neutral-800/90"
                                                 }`}
                                             >
@@ -1057,17 +1073,17 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                             </button>
                                             <button
                                                 onClick={zoomOut}
-                                                className="bg-neutral-800/70 text-white px-3 py-2 rounded hover:bg-neutral-800/90 text-xs"
+                                                className="rounded bg-neutral-800/70 px-3 py-2 text-xs text-white hover:bg-neutral-800/90"
                                             >
                                                 - Zoom Out
                                             </button>
                                             <button
                                                 onClick={resetZoom}
-                                                className="bg-neutral-800/70 text-white px-3 py-2 rounded hover:bg-neutral-800/90 text-xs"
+                                                className="rounded bg-neutral-800/70 px-3 py-2 text-xs text-white hover:bg-neutral-800/90"
                                             >
                                                 Reset
                                             </button>
-                                            <div className="bg-neutral-800/70 text-white text-xs text-center px-3 py-2 rounded">
+                                            <div className="rounded bg-neutral-800/70 px-3 py-2 text-center text-xs text-white">
                                                 {Math.round(zoomLevel * 100)}%
                                             </div>
                                             {allImages.length > 1 && zoomLevel >= 2.0 && (
@@ -1076,7 +1092,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                                         onClick={() =>
                                                             navigateLightboxImage("prev")
                                                         }
-                                                        className="bg-neutral-800/70 text-white px-3 py-1.5 rounded hover:bg-neutral-800/90 flex items-center justify-center flex-1"
+                                                        className="flex flex-1 items-center justify-center rounded bg-neutral-800/70 px-3 py-1.5 text-white hover:bg-neutral-800/90"
                                                         aria-label="Previous image"
                                                     >
                                                         <ChevronLeft size={20} strokeWidth={1.5} />
@@ -1085,7 +1101,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                                         onClick={() =>
                                                             navigateLightboxImage("next")
                                                         }
-                                                        className="bg-neutral-800/70 text-white px-3 py-1.5 rounded hover:bg-neutral-800/90 flex items-center justify-center flex-1"
+                                                        className="flex flex-1 items-center justify-center rounded bg-neutral-800/70 px-3 py-1.5 text-white hover:bg-neutral-800/90"
                                                         aria-label="Next image"
                                                     >
                                                         <ChevronRight size={20} strokeWidth={1.5} />
@@ -1096,7 +1112,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                             <div className="flex gap-3">
                                                 <button
                                                     onClick={toggleFullscreen}
-                                                    className="bg-neutral-800/70 text-white px-3 py-1 rounded hover:bg-neutral-800/90 flex items-center justify-center flex-1"
+                                                    className="flex flex-1 items-center justify-center rounded bg-neutral-800/70 px-3 py-1 text-white hover:bg-neutral-800/90"
                                                     title={
                                                         isFullscreen
                                                             ? "Exit fullscreen"
@@ -1175,7 +1191,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                                 {zoomLevel >= 2.0 && (
                                                     <button
                                                         onClick={closeLightbox}
-                                                        className="bg-neutral-800/70 text-white px-3 py-1 rounded hover:bg-neutral-800/90 flex items-center justify-center flex-1"
+                                                        className="flex flex-1 items-center justify-center rounded bg-neutral-800/70 px-3 py-1 text-white hover:bg-neutral-800/90"
                                                         aria-label="Close"
                                                     >
                                                         <X size={20} strokeWidth={1.5} />

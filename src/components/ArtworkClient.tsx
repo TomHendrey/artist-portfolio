@@ -35,6 +35,9 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
     // Ref to track the scrollable lightbox container for maintaining zoom position
     const lightboxScrollRef = useRef<HTMLDivElement>(null);
 
+    // Tracks images already requested, so hovering repeatedly doesn't refetch.
+    const prefetched = useRef<Set<string>>(new Set());
+
     // ============================================
     // ZOOM CONFIGURATION - EASY TO ADJUST
     // ============================================
@@ -328,70 +331,64 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
         }
     };
 
+    const FADE_MS = 300;
+
     const handleImageChange = (index: number, resetZoom: boolean = false) => {
         if (index === selectedImageIndex) return;
 
+        const fadeStartedAt = Date.now();
         setIsImageTransitioning(true);
 
-        const newImageUrl = getCloudinaryUrl(allImages[index], "large");
+        const applyZoom = () => {
+            if (!resetZoom) return;
+            const detailStartIndex = 1 + (artwork.images.croppedAlts?.length || 0);
+            const isDetailImage = index >= detailStartIndex;
+            const currentlyFullscreen = document.fullscreenElement !== null;
+
+            if (isDetailImage) {
+                const targetZoom = currentlyFullscreen
+                    ? ZOOM_CONFIG.DETAIL_FULLSCREEN
+                    : calculateDetailNormalZoom();
+                setFitZoomLevel(targetZoom);
+                setZoomLevel(targetZoom);
+            } else {
+                setZoomLevel(
+                    currentlyFullscreen ? ZOOM_CONFIG.MAIN_FULLSCREEN : ZOOM_CONFIG.MAIN_NORMAL,
+                );
+            }
+        };
+
+        // Swap only once the fade-out has finished, however fast the image arrived.
+        const commit = () => {
+            const remaining = Math.max(0, FADE_MS - (Date.now() - fadeStartedAt));
+            setTimeout(() => {
+                setSelectedImageIndex(index);
+                applyZoom();
+                setIsImageTransitioning(false);
+            }, remaining);
+        };
+
         const img = document.createElement("img");
+        img.src = getCloudinaryUrl(allImages[index], "large");
 
-        img.onload = () => {
-            setTimeout(() => {
-                setSelectedImageIndex(index);
+        // decode() resolves when the image can be painted without flicker;
+        // onload only promises the bytes have arrived.
+        if (typeof img.decode === "function") {
+            img.decode().then(commit).catch(commit);
+        } else {
+            img.onload = commit;
+            img.onerror = commit;
+        }
+    };
 
-                if (resetZoom) {
-                    const detailStartIndex = 1 + (artwork.images.croppedAlts?.length || 0);
-                    const isDetailImage = index >= detailStartIndex;
-                    const currentlyFullscreen = document.fullscreenElement !== null;
-
-                    if (isDetailImage) {
-                        const targetZoom = currentlyFullscreen
-                            ? ZOOM_CONFIG.DETAIL_FULLSCREEN
-                            : calculateDetailNormalZoom();
-                        setFitZoomLevel(targetZoom);
-                        setZoomLevel(targetZoom);
-                    } else {
-                        const targetZoom = currentlyFullscreen
-                            ? ZOOM_CONFIG.MAIN_FULLSCREEN
-                            : ZOOM_CONFIG.MAIN_NORMAL;
-                        setZoomLevel(targetZoom);
-                    }
-                }
-
-                setIsImageTransitioning(false);
-            }, 250);
-        };
-
-        img.onerror = () => {
-            console.error("Failed to preload image");
-            setTimeout(() => {
-                setSelectedImageIndex(index);
-
-                if (resetZoom) {
-                    const detailStartIndex = 1 + (artwork.images.croppedAlts?.length || 0);
-                    const isDetailImage = index >= detailStartIndex;
-                    const currentlyFullscreen = document.fullscreenElement !== null;
-
-                    if (isDetailImage) {
-                        const targetZoom = currentlyFullscreen
-                            ? ZOOM_CONFIG.DETAIL_FULLSCREEN
-                            : calculateDetailNormalZoom();
-                        setFitZoomLevel(targetZoom);
-                        setZoomLevel(targetZoom);
-                    } else {
-                        const targetZoom = currentlyFullscreen
-                            ? ZOOM_CONFIG.MAIN_FULLSCREEN
-                            : ZOOM_CONFIG.MAIN_NORMAL;
-                        setZoomLevel(targetZoom);
-                    }
-                }
-
-                setIsImageTransitioning(false);
-            }, 250);
-        };
-
-        img.src = newImageUrl;
+    const prefetchImage = (index: number) => {
+        const target = allImages[index];
+        if (!target) return;
+        const url = getCloudinaryUrl(target, "large");
+        if (prefetched.current.has(url)) return;
+        prefetched.current.add(url);
+        const img = document.createElement("img");
+        img.src = url;
     };
 
     const handleThumbnailClick = (index: number) => {
@@ -703,7 +700,8 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 const rawUrl = `https://res.cloudinary.com/${cloudName}/image/upload/${cleanPath}`;
                                 window.open(rawUrl, "_blank");
                             }}
-                            className="rounded-sm border border-neutral-300 px-3 py-2 text-xs font-light text-neutral-800 transition-colors duration-300 hover:bg-neutral-800 hover:text-white"
+                            className="rounded-sm border border-neutral-300 px-3 py-2 text-xs font-light text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-white"
+                            style={{ transitionDuration: isImageTransitioning ? "300ms" : "500ms" }}
                         >
                             View HD
                         </button>
@@ -712,11 +710,12 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                     {/* Image Container */}
                     <div className="flex h-auto w-full items-center justify-center bg-white md:h-[80vh] md:px-4 md:py-8 lg:h-screen lg:px-2 lg:py-6">
                         <Image
+                            key={allImages[selectedImageIndex]}
                             src={getCloudinaryUrl(allImages[selectedImageIndex], "large")}
                             alt={`${artwork.title} - Featured View`}
                             width={1200}
                             height={1500}
-                            className={`h-auto w-full cursor-zoom-in object-contain transition-opacity duration-500 md:h-auto md:max-h-full md:w-auto md:max-w-full ${isImageTransitioning ? "opacity-0" : "opacity-100"}`}
+                            className={`h-auto w-full cursor-zoom-in object-contain transition-opacity duration-300 md:h-auto md:max-h-full md:w-auto md:max-w-full ${isImageTransitioning ? "opacity-0" : "opacity-100"}`}
                             onClick={() => {
                                 if (typeof window !== "undefined" && window.innerWidth < 1024) {
                                     const cloudName = "dutoeewfl";
@@ -829,6 +828,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                         <div
                                             className="relative aspect-[4/5] cursor-pointer overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                                             onClick={() => handleThumbnailClick(0)}
+                                            onMouseEnter={() => prefetchImage(0)}
                                         >
                                             <Image
                                                 src={getCloudinaryUrl(
@@ -851,6 +851,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                                     key={thumb}
                                                     className="relative aspect-[4/5] cursor-pointer overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                                                     onClick={() => handleThumbnailClick(imageIndex)}
+                                                    onMouseEnter={() => prefetchImage(imageIndex)}
                                                 >
                                                     <Image
                                                         src={getCloudinaryUrl(thumb, "medium")}
@@ -891,6 +892,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                     <div className="mx-auto grid max-w-4xl grid-cols-10 gap-3">
                         <button
                             onClick={() => handleThumbnailClick(0)}
+                            onMouseEnter={() => prefetchImage(0)}
                             className="relative aspect-[4/5] overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                         >
                             <Image
@@ -908,6 +910,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                                 <button
                                     key={thumb}
                                     onClick={() => handleThumbnailClick(imageIndex)}
+                                    onMouseEnter={() => prefetchImage(imageIndex)}
                                     className="relative aspect-[4/5] overflow-hidden bg-neutral-100 transition-opacity hover:opacity-80"
                                 >
                                     <Image

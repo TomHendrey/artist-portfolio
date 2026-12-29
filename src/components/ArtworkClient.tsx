@@ -870,22 +870,6 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                 </div>
             </div>
 
-            {/* Scale shot, full width */}
-            {artwork.images.scaleWide && (
-                <div className="w-full bg-white pt-32 pb-0 md:pt-48">
-                    <Image
-                        src={getCloudinaryUrl(artwork.images.scaleWide, "large")}
-                        alt={
-                            artwork.scaleAlt ??
-                            `${artwork.title} installed, with a figure for scale`
-                        }
-                        width={3840}
-                        height={2417}
-                        sizes="100vw"
-                        className="h-auto w-full"
-                    />
-                </div>
-            )}
             {/* Tablet Gallery */}
             {artwork.images.details && artwork.images.details.length > 0 && (
                 <div className="hidden bg-white px-4 py-8 md:block lg:hidden">
@@ -926,6 +910,21 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
                 </div>
             )}
 
+            {artwork.images.scaleWide && (
+                <div className="hidden w-full bg-white pt-32 pb-20 md:block md:pt-48 md:pb-24">
+                    <Image
+                        src={getCloudinaryUrl(artwork.images.scaleWide, "large")}
+                        alt={
+                            artwork.scaleAlt ??
+                            `${artwork.title} installed, with a figure for scale`
+                        }
+                        width={3840}
+                        height={2417}
+                        sizes="100vw"
+                        className="h-auto w-full"
+                    />
+                </div>
+            )}
             {/* Lightbox */}
             {lightboxOpen &&
                 (() => {

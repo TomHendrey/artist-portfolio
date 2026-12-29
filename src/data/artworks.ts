@@ -176,7 +176,7 @@ export const artworks: Artwork[] = [
             scaleWide: "surface-2-scale-wide.jpg",
 
             featured: "v1774738034/surface-2-g-front-wide-40.jpg", // featured image
-            featuredMobile: "v1767658268/surface-2-g-front-1.jpg",
+            featuredMobile: "v1798505744/surface-2-scale-portrait.jpg",
 
             // High-res progressive loading (Vercel blob storage)
             highRes: {
@@ -187,7 +187,7 @@ export const artworks: Artwork[] = [
             // Detail images - HD versions (2400px) - INCLUDING GALLERY
             details: [
                 // Gallery views first
-                "surface-2-scale-portrait.jpg",
+                "v1798505744/surface-2-scale-portrait.jpg",
 
                 "v1767658254/surface-2-g-left-2-24.jpg",
                 // Close-up details
@@ -214,7 +214,7 @@ export const artworks: Artwork[] = [
             // Detail images - Medium versions (1600px) - INCLUDING GALLERY
             detailsMedium: [
                 // Gallery views first
-                "surface-2-scale-portrait.jpg",
+                "v1798505744/surface-2-scale-portrait.jpg",
 
                 "v1767658244/surface-2-g-left-2-16.jpg",
                 // Close-up details
@@ -241,7 +241,7 @@ export const artworks: Artwork[] = [
             // Detail images - Thumbnails (400px) - INCLUDING GALLERY
             detailsThumb: [
                 // Gallery views first
-                "surface-2-scale-portrait.jpg",
+                "v1798505744/surface-2-scale-portrait.jpg",
 
                 "v1767657838/surface-2-g-left-2-thumb.jpg",
                 // Close-up details
